@@ -1012,7 +1012,7 @@ async def test_once(region_id):
         ctx = await browser.new_context(storage_state=str(STATE_PATH), user_agent=UA)
 
         # 先用接口确认登录态（不碰页面）
-        state, vr, _n = await verify_state(ctx)
+        state, vr = await verify_state(ctx)
         if state == "not-logged":
             c(f"  登录态无效（{vr.get('code') or vr.get('__err')}），先扫码登录再试。", Fore.RED)
             return
